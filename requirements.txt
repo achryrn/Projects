@@ -1,0 +1,4 @@
+pynput>=1.7
+pyperclip>=1.8
+requests>=2.31
+pyminizip>=0.2.6

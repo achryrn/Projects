@@ -197,11 +197,11 @@ def check_auto_start_registry():
         auto_start_setting = get_auto_start_setting()
         if auto_start_setting == "OFF":
             # Check if the registry entry is present
-            reg_query_command = "reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v AutoOrganizer"
+            reg_query_command = r"reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v AutoOrganizer"
             result = subprocess.run(reg_query_command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             if "AutoOrganizer" in result.stdout:
                 # Remove the registry entry
-                reg_delete_command = "reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v AutoOrganizer /f"
+                reg_delete_command = r"reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v AutoOrganizer /f"
                 subprocess.run(reg_delete_command, shell=True)
         time.sleep(10)  # Check every 10 seconds
 

